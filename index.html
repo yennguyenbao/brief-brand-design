@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Form Brief · Thiết Kế Nhận Diện Thương Hiệu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf8f5;--white:#fff;--text:#2c3330;--muted:#6b7c76;
+  --accent:#4a5d4e;--al:#8fa89b;--axl:#e8efea;--border:#dde5de;
+  --sh:0 2px 16px rgba(74,93,78,.07),0 1px 4px rgba(74,93,78,.04);
+  --r:12px;--rs:8px;--tr:all .3s ease
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px;font-size:15px;line-height:1.6}
+
+/* HERO */
+.hero{background:linear-gradient(145deg,#3a4d3e,#4a5d4e 50%,#5a7060);padding:56px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 20% 40%,rgba(255,255,255,.04) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 80% 70%,rgba(143,168,155,.12) 0%,transparent 60%);pointer-events:none}
+.hero-leaf{position:absolute;opacity:.06;font-size:180px;top:-20px;right:-20px;color:#fff;transform:rotate(15deg);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:500;letter-spacing:.04em;margin-bottom:20px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(22px,4vw,34px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;letter-spacing:-.02em}
+.hero p{color:rgba(255,255,255,.72);font-size:14px;max-width:520px;margin:0 auto;line-height:1.7}
+
+/* PROGRESS */
+.progress-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(74,93,78,.06)}
+.progress-inner{max-width:760px;margin:0 auto}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--muted)}
+.progress-label span:last-child{color:var(--accent);font-weight:600}
+.progress-bar{height:4px;background:var(--axl);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--al));border-radius:100px;width:0%;transition:width .4s ease}
+
+/* CONTAINER */
+.container{max-width:760px;margin:0 auto;padding:32px 20px}
+
+/* CARDS */
+.section-card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(221,229,222,.6);margin-bottom:24px;overflow:hidden;opacity:0;transform:translateY(24px);animation:fsu .5s ease forwards}
+.section-card:nth-child(1){animation-delay:.05s}.section-card:nth-child(2){animation-delay:.12s}.section-card:nth-child(3){animation-delay:.19s}.section-card:nth-child(4){animation-delay:.26s}.section-card:nth-child(5){animation-delay:.33s}.section-card:nth-child(6){animation-delay:.4s}.section-card:nth-child(7){animation-delay:.47s}
+@keyframes fsu{to{opacity:1;transform:translateY(0)}}
+
+.section-head{display:flex;align-items:center;gap:14px;padding:22px 24px 18px;border-bottom:1px solid var(--border)}
+.section-icon{width:40px;height:40px;background:var(--axl);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;flex-shrink:0}
+.section-num{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--al);text-transform:uppercase}
+.section-title{font-size:16px;font-weight:700;color:var(--text);line-height:1.3}
+.section-desc{font-size:12.5px;color:var(--muted);padding:10px 24px 14px;border-bottom:1px solid var(--border);background:var(--axl);line-height:1.5}
+.section-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:20px}
+
+/* FIELDS */
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
+.field-hint{display:block;font-size:12px;color:var(--muted);margin-bottom:10px;font-style:italic}
+.text-input,.textarea-input{width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:var(--tr);resize:none}
+.text-input::placeholder,.textarea-input::placeholder{color:#b0bdb6}
+.text-input:hover,.textarea-input:hover{border-color:var(--al)}
+.text-input:focus,.textarea-input:focus{border-color:var(--accent);background:var(--white);box-shadow:0 0 0 3px rgba(74,93,78,.1)}
+.textarea-input{min-height:90px}
+
+/* CHECKBOXES */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check-grid.single{grid-template-columns:1fr}
+.check-grid.three{grid-template-columns:1fr 1fr 1fr}
+.custom-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:10px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg);transition:var(--tr);user-select:none}
+.custom-check:hover{border-color:var(--al);background:var(--axl)}
+.custom-check input{position:absolute;opacity:0;pointer-events:none}
+.check-box{width:20px;height:20px;border:2px solid var(--border);border-radius:5px;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr);margin-top:1px}
+.check-box .fa-check{font-size:10px;color:#fff;opacity:0;transform:scale(.5);transition:var(--tr)}
+.active-check .check-box{background:var(--accent);border-color:var(--accent)}
+.active-check .check-box .fa-check{opacity:1;transform:scale(1)}
+.active-check{border-color:var(--accent);background:var(--axl)}
+.radio-box{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr);margin-top:1px}
+.radio-dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;transform:scale(.3);transition:var(--tr)}
+.radio-active .radio-box{background:var(--accent);border-color:var(--accent)}
+.radio-active .radio-dot{opacity:1;transform:scale(1)}
+.radio-active{border-color:var(--accent);background:var(--axl)}
+.check-text{font-size:13.5px;color:var(--text);line-height:1.45;flex:1}
+.check-text strong{display:block;font-weight:600;font-size:13px}
+.check-text span{color:var(--muted);font-size:12px}
+
+/* PRICE */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price-card{border:2px solid var(--border);border-radius:var(--r);padding:20px;background:var(--bg);transition:var(--tr);cursor:pointer;position:relative}
+.price-card:hover{border-color:var(--al);background:var(--axl)}
+.price-card.selected{border-color:var(--accent);background:#f0f5f1}
+.price-card .badge{position:absolute;top:-10px;right:14px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 10px;border-radius:100px}
+.price-card h4{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.price-card .amount{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.price-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.price-card ul li{font-size:12.5px;color:var(--muted);display:flex;gap:7px;align-items:flex-start}
+.price-card ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--al);flex-shrink:0;margin-top:5px}
+
+/* SUBMIT */
+.submit-wrap{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(221,229,222,.6);padding:28px 24px;text-align:center;margin-bottom:24px;opacity:0;animation:fsu .5s ease .54s forwards}
+.submit-wrap p{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.btn-finish{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#4a5d4e,#3a4d3e);color:#fff;border:none;border-radius:var(--rs);padding:14px 36px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:var(--tr);box-shadow:0 4px 14px rgba(74,93,78,.28)}
+.btn-finish:hover{background:linear-gradient(135deg,#3a4d3e,#2e3d32);transform:translateY(-2px);box-shadow:0 6px 20px rgba(74,93,78,.36)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(44,51,48,.55);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;padding:20px}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:16px;padding:36px 32px;max-width:420px;width:100%;text-align:center;transform:scale(.9) translateY(20px);transition:var(--tr);box-shadow:0 20px 60px rgba(44,51,48,.2)}
+.modal-overlay.show .modal{transform:scale(1) translateY(0)}
+.modal-icon{width:64px;height:64px;background:var(--axl);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;color:var(--accent)}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.modal p{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:6px}
+.modal .tip{font-size:12px;color:var(--al);margin-bottom:24px;font-style:italic}
+.modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-dl{background:var(--accent);color:#fff;border:none;border-radius:var(--rs);padding:12px 24px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-dl:hover{background:#3a4d3e;transform:translateY(-1px)}
+.btn-cancel{background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 20px;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:var(--tr)}
+.btn-cancel:hover{border-color:var(--al);color:var(--text)}
+
+/* ── PRINT STYLES ── */
+@media print{
+  body{background:#fff;padding:0;font-size:12px}
+  .hero,.progress-wrap,.submit-wrap,.modal-overlay,
+  .section-desc,.section-num{display:none!important}
+  .container{padding:0;max-width:100%}
+  .section-card{box-shadow:none;border:none;border-bottom:1px solid #dde5de;border-radius:0;margin-bottom:0;opacity:1;transform:none;animation:none;page-break-inside:avoid}
+  .section-head{padding:12px 0 8px;border-bottom:2px solid #4a5d4e}
+  .section-icon{display:none}
+  .section-title{font-size:13px;font-weight:700;color:#4a5d4e;text-transform:uppercase;letter-spacing:.05em}
+  .section-body{padding:10px 0 14px;gap:10px}
+  .check-grid,.check-grid.three{display:flex;flex-wrap:wrap;gap:4px}
+  .custom-check{border:1px solid #dde5de;padding:5px 8px;border-radius:4px;font-size:11px;gap:6px}
+  .active-check{background:#e8efea;border-color:#4a5d4e}
+  .check-text{font-size:11px}
+  .check-text span{display:none}
+  .check-box,.radio-box{width:14px;height:14px}
+  .check-box .fa-check{font-size:8px}
+  .radio-dot{width:6px;height:6px}
+  .text-input,.textarea-input{border:none;border-bottom:1px solid #dde5de;border-radius:0;padding:4px 0;background:transparent;font-size:12px}
+  .field-label{font-size:11px;color:#6b7c76;margin-bottom:4px}
+  .field-hint{display:none}
+  .price-grid{display:none}
+  .price-card{display:none}
+  /* Print header */
+  .print-header{display:block!important}
+}
+.print-header{display:none;text-align:center;padding:16px 0 20px;border-bottom:3px solid #4a5d4e;margin-bottom:16px}
+.print-header h1{font-size:18px;font-weight:700;color:#4a5d4e;margin-bottom:4px}
+.print-header p{font-size:11px;color:#8fa89b}
+
+@media(max-width:600px){
+  .check-grid{grid-template-columns:1fr}
+  .check-grid.three{grid-template-columns:1fr 1fr}
+  .price-grid{grid-template-columns:1fr}
+  .section-head{padding:16px 18px 14px}
+  .section-body{padding:16px 18px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <i class="fas fa-leaf hero-leaf"></i>
+  <div class="hero-badge"><i class="fas fa-circle-dot" style="font-size:8px"></i> Healthy & Gu · TP.HCM</div>
+  <h1>Form Brief Thiết Kế<br>Nhận Diện Thương Hiệu</h1>
+  <p>Dành riêng cho các cửa hàng nhỏ có gu, ưu tiên yếu tố <strong style="color:rgba(255,255,255,.9)">Healthy · Sống xanh</strong> tại TP.HCM</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-label"><span>Tiến độ hoàn thành</span><span id="pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="pfill"></div></div>
+  </div>
+</div>
+
+<div class="container" id="form-main">
+
+  <!-- Print-only header -->
+  <div class="print-header">
+    <h1>Form Brief · Thiết Kế Nhận Diện Thương Hiệu</h1>
+    <p>Healthy &amp; Gu · TP.HCM</p>
+  </div>
+
+  <!-- S1 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-store"></i></div>
+      <div><div class="section-num">Phần 1</div><div class="section-title">Thông Tin Nền Tảng & Mô Hình Kinh Doanh</div></div>
+    </div>
+    <div class="section-desc">Hiểu rõ thông tin hành chính, quy mô và sản phẩm cốt lõi của thương hiệu.</div>
+    <div class="section-body">
+      <div>
+        <label class="field-label">1.1 Thông tin cơ bản</label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <input class="text-input" id="brand-name" type="text" placeholder="Tên thương hiệu (hiển thị trên logo)" data-label="Tên thương hiệu"/>
+          <input class="text-input" id="brand-meaning" type="text" placeholder="Ý nghĩa của tên gọi (nếu có)" data-label="Ý nghĩa tên gọi"/>
+          <input class="text-input" id="brand-address" type="text" placeholder="Địa chỉ cửa hàng / Dự kiến vận hành tại TP.HCM" data-label="Địa chỉ vận hành"/>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">1.2 Lĩnh vực & Sản phẩm cốt lõi</label>
+        <span class="field-hint">Có thể chọn nhiều mục nếu là mô hình kết hợp</span>
+        <div class="check-grid" id="products">
+          <label class="custom-check"><input type="checkbox" name="product" value="Kem (Healthy/Gelato/Ít đường)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🍦 Kem (Healthy / Gelato / Ít đường)</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Trái cây / Nước ép / Smoothie"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🥤 Trái cây / Nước ép / Smoothie</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Rau sạch / Thực phẩm Organic"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🥬 Rau sạch / Thực phẩm Organic</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Đặc sản bản địa / Nông sản chất lượng cao"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🌾 Đặc sản bản địa / Nông sản</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Cafe (Specialty/Concept mộc)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">☕ Cafe (Specialty / Concept mộc)</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Trà (Kombucha, thảo mộc, dưỡng nhan)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🍵 Trà (Kombucha, thảo mộc)</span></label>
+          <label class="custom-check"><input type="checkbox" name="product" value="Mỹ phẩm thuần chay / Sức khỏe hữu cơ"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🌿 Mỹ phẩm thuần chay / Hữu cơ</span></label>
+          <label class="custom-check" id="product-other-toggle"><input type="checkbox" name="product" value="other-product" data-other/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">✏️ Khác</span></label>
+        </div>
+        <input class="text-input" id="product-other-input" type="text" placeholder="Nhập lĩnh vực khác..." style="margin-top:8px;display:none" data-label="Sản phẩm khác"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+      <div><div class="section-num">Phần 2</div><div class="section-title">Định Vị Chiến Lược & Đối Thủ Cạnh Tranh</div></div>
+    </div>
+    <div class="section-desc">Xác định vị thế thương hiệu trên thị trường TP.HCM và điểm khác biệt độc nhất (USP).</div>
+    <div class="section-body">
+      <div><label class="field-label">2.1 Định vị cốt lõi</label><textarea class="textarea-input" id="positioning" placeholder="Ví dụ: Kem làm từ trái cây thật ít ngọt; Rau sạch canh tác hữu cơ từ farm..." data-label="Định vị cốt lõi"></textarea></div>
+      <div><label class="field-label">2.2 Điểm khác biệt lớn nhất (USP)</label><textarea class="textarea-input" id="usp" placeholder="Yếu tố nào khiến khách hàng chọn bạn thay vì thương hiệu khác?" data-label="Điểm khác biệt USP"></textarea></div>
+      <div>
+        <label class="field-label">2.3 Bản đồ cạnh tranh</label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <textarea class="textarea-input" id="competitors" placeholder="Liệt kê 3–5 đối thủ trực tiếp tại thị trường hiện tại..." data-label="Đối thủ cạnh tranh" style="min-height:70px"></textarea>
+          <textarea class="textarea-input" id="brand-ref" placeholder="Thương hiệu mẫu bạn yêu thích về hình ảnh / phong cách (link hoặc mô tả)..." data-label="Thương hiệu tham khảo" style="min-height:70px"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-heart"></i></div>
+      <div><div class="section-num">Phần 3</div><div class="section-title">Thông Điệp Cốt Lõi & Câu Chuyện Thương Hiệu</div></div>
+    </div>
+    <div class="section-desc">Khai thác chiều sâu cảm xúc và câu chuyện truyền cảm hứng để đưa vào ý tưởng thiết kế.</div>
+    <div class="section-body">
+      <div><label class="field-label">3.1 Câu chuyện muốn kể</label><textarea class="textarea-input" id="story" placeholder="Thương hiệu xuất phát từ nguồn cảm hứng nào? Thông điệp gì muốn lan tỏa đến cộng đồng?" data-label="Câu chuyện thương hiệu"></textarea></div>
+      <div>
+        <label class="field-label">3.2 Brand Archetype – Tính cách thương hiệu</label>
+        <span class="field-hint">Nếu thương hiệu biến thành một con người, họ mang tính cách nào?</span>
+        <div class="check-grid single" id="archetype">
+          <label class="custom-check"><input type="radio" name="archetype" value="Người nghệ nhân tỉ mỉ"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Người nghệ nhân tỉ mỉ</strong><span>Tập trung vào chất lượng thủ công, chăm chút chi tiết</span></span></label>
+          <label class="custom-check"><input type="radio" name="archetype" value="Người chữa lành / Bảo vệ"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Người chữa lành / Bảo vệ</strong><span>Mang sự an tâm, nhẹ nhàng, tái tạo năng lượng</span></span></label>
+          <label class="custom-check"><input type="radio" name="archetype" value="Người bạn gần gũi / Thân thiện"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Người bạn gần gũi / Thân thiện</strong><span>Mộc mạc, chân thành, dễ kết nối</span></span></label>
+          <label class="custom-check"><input type="radio" name="archetype" value="Người trẻ năng động, phá cách"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Người trẻ năng động, phá cách</strong><span>Healthy nhưng hiện đại, tràn đầy xu hướng</span></span></label>
+          <label class="custom-check"><input type="radio" name="archetype" value="Chuyên gia đáng tin cậy"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Chuyên gia đáng tin cậy</strong><span>Khoa học, minh bạch về nguồn gốc hữu cơ</span></span></label>
+          <label class="custom-check"><input type="radio" name="archetype" value="Trí thức tinh tế / Sang trọng"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Trí thức tinh tế / Sang trọng</strong><span>Cao cấp, tối giản, có gu thẩm mỹ sâu sắc</span></span></label>
+          <label class="custom-check" id="archetype-other-toggle"><input type="radio" name="archetype" value="other-archetype" data-other/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text">Khác</span></label>
+        </div>
+        <input class="text-input" id="archetype-other-input" type="text" placeholder="Mô tả tính cách thương hiệu..." style="margin-top:8px;display:none" data-label="Archetype khác"/>
+      </div>
+      <div>
+        <label class="field-label">3.3 Tính từ định hình tính cách (chọn đúng 3 từ)</label>
+        <div class="check-grid three" id="personality">
+          <label class="custom-check"><input type="checkbox" name="personality" value="Tươi mới (Fresh)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🌱 Tươi mới</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Tự nhiên (Organic)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🍃 Tự nhiên</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Tinh tế (Elegant)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">✨ Tinh tế</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Chữa lành (Healing)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">💚 Chữa lành</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Sạch / Minh bạch"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🫧 Sạch / Minh bạch</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Thủ công (Crafted)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🪵 Thủ công</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Mộc mạc (Rustic)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🌾 Mộc mạc</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Cao cấp (Premium)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">💎 Cao cấp</span></label>
+          <label class="custom-check"><input type="checkbox" name="personality" value="Thân thiện (Friendly)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">🤗 Thân thiện</span></label>
+        </div>
+        <input class="text-input" id="personality-other" type="text" placeholder="Từ khác ngoài danh sách..." style="margin-top:8px" data-label="Tính từ khác"/>
+        <div id="p-warn" style="display:none;color:#c0392b;font-size:12px;margin-top:6px;font-weight:500"><i class="fas fa-triangle-exclamation"></i> Vui lòng chọn đúng 3 từ (đang chọn <span id="p-count">0</span>)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-users"></i></div>
+      <div><div class="section-num">Phần 4</div><div class="section-title">Chân Dung Khách Hàng Mục Tiêu</div></div>
+    </div>
+    <div class="section-desc">Đảm bảo thiết kế chạm đúng thị hiếu, lối sống và thói quen chi tiêu của tệp khách hàng cốt lõi.</div>
+    <div class="section-body">
+      <div>
+        <label class="field-label">4.1 Độ tuổi chính</label>
+        <div class="check-grid" id="age-group">
+          <label class="custom-check"><input type="checkbox" name="age" value="18–25 (Gen Z)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">18–25 · Gen Z</span></label>
+          <label class="custom-check"><input type="checkbox" name="age" value="25–35 (Millennials trẻ)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">25–35 · Millennials trẻ</span></label>
+          <label class="custom-check"><input type="checkbox" name="age" value="35–50 (Người có gia đình)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">35–50 · Người có gia đình</span></label>
+          <label class="custom-check"><input type="checkbox" name="age" value="Trẻ em"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Trẻ em</span></label>
+          <label class="custom-check"><input type="checkbox" name="age" value="Khách du lịch TP.HCM"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Khách du lịch TP.HCM</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">4.2 Mức thu nhập & Phân khúc chi trả</label>
+        <div class="check-grid" id="income">
+          <label class="custom-check"><input type="radio" name="income" value="Trung bình"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text">Trung bình</span></label>
+          <label class="custom-check"><input type="radio" name="income" value="Khá"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text">Khá</span></label>
+          <label class="custom-check"><input type="radio" name="income" value="Cao cấp / Thượng lưu"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text">Cao cấp / Thượng lưu</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">4.3 Khách hàng sẵn sàng chi tiền vì điều gì?</label>
+        <div class="check-grid single" id="customer-value">
+          <label class="custom-check"><input type="checkbox" name="value" value="Chất lượng & Nguồn gốc (chuẩn hữu cơ, sạch, an toàn)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Chất lượng & Nguồn gốc</strong><span>Chuẩn hữu cơ, organic, sạch, an toàn tuyệt đối</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="value" value="Trải nghiệm & Không gian có gu"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Trải nghiệm & Không gian</strong><span>Không gian có gu, yên bình, thích hợp thư giãn</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="value" value="Thẩm mỹ bao bì & Quà tặng tinh tế"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Thẩm mỹ bao bì & Quà tặng</strong><span>Thiết kế tinh tế, phù hợp để biếu tặng</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="value" value="Giá cả hợp lý tương xứng giá trị thực"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Giá cả hợp lý</strong><span>Tương xứng trực tiếp với giá trị thực sản phẩm</span></span></label>
+          <label class="custom-check" id="value-other-toggle"><input type="checkbox" name="value" value="other-value" data-other/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Khác</span></label>
+        </div>
+        <input class="text-input" id="value-other-input" type="text" placeholder="Nhập lý do khác..." style="margin-top:8px;display:none" data-label="Giá trị khách hàng khác"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-palette"></i></div>
+      <div><div class="section-num">Phần 5</div><div class="section-title">Phong Cách Hình Ảnh & Thẩm Mỹ Thị Giác</div></div>
+    </div>
+    <div class="section-desc">Cụ thể hóa màu sắc, phong cách và định hướng thiết kế logo theo gu thẩm mỹ mong muốn.</div>
+    <div class="section-body">
+      <div>
+        <label class="field-label">5.1 Phong cách chung (chọn tối đa 2–3)</label>
+        <div class="check-grid" id="style">
+          <label class="custom-check"><input type="checkbox" name="style" value="Minimalism (Tối giản, hiện đại)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Minimalism</strong><span>Tối giản, hiện đại, không gian thở</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Organic / Natural (Thuần tự nhiên)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Organic / Natural</strong><span>Thuần tự nhiên, xanh lành, nguyên bản</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Rustic / Wabi-sabi (Thô mộc)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Rustic / Wabi-sabi</strong><span>Thô mộc, gần gũi, vẻ đẹp tự nhiên</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Japandi (Japanese/Scandinavian)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Japandi</strong><span>Tinh tế, nhẹ nhàng, ấm áp, ngăn nắp</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Hand-drawn / Illustration (Nét vẽ tay)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Hand-drawn / Illustration</strong><span>Nét vẽ tay thủ công, nghệ thuật</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Tropical (Tươi mát, nhiệt đới)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Tropical</strong><span>Tươi mát, năng lượng nhiệt đới</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Vintage / Retro (Hoài niệm)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Vintage / Retro</strong><span>Hoài niệm, hơi thở bền vững</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="style" value="Premium / Luxury (Sang trọng)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Premium / Luxury</strong><span>Sang trọng, đẳng cấp (không phô trương)</span></span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">5.2 Hình thức thể hiện Logo</label>
+        <div class="check-grid single" id="logo-type">
+          <label class="custom-check"><input type="radio" name="logo-type" value="Wordmark (Chỉ dùng chữ)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Wordmark</strong><span>Chỉ dùng chữ, tập trung vào typography được thiết kế riêng</span></span></label>
+          <label class="custom-check"><input type="radio" name="logo-type" value="Combination Mark (Icon + Chữ)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Combination Mark</strong><span>Có icon nhận diện kết hợp phần chữ</span></span></label>
+          <label class="custom-check"><input type="radio" name="logo-type" value="Emblem (Huy hiệu / Con dấu)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Emblem</strong><span>Huy hiệu / Con dấu mang tính bảo chứng chất lượng</span></span></label>
+          <label class="custom-check"><input type="radio" name="logo-type" value="Mascot (Linh vật)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Mascot</strong><span>Nhân vật đại diện thân thiện, tăng tính cảm xúc</span></span></label>
+          <label class="custom-check"><input type="radio" name="logo-type" value="Chưa rõ – Cần tư vấn từ Designer"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Chưa rõ</strong><span>Cần Designer tư vấn dựa trên câu chuyện thương hiệu</span></span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">5.3 Biểu tượng / Chi tiết mong muốn</label>
+        <div class="check-grid single" id="symbol">
+          <label class="custom-check"><input type="checkbox" name="symbol" value="Chi tiết tự nhiên: Lá cây, Mầm xanh, Quả, Hoa, Đường nét uốn lượn"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Chi tiết tự nhiên</strong><span>Lá cây, Mầm xanh, Quả, Hoa, Đường nét uốn lượn...</span></span></label>
+          <label class="custom-check"><input type="checkbox" name="symbol" value="Chi tiết đặc thù ngành: Ly kem, Tách cafe, Muỗng gỗ, Chai lọ"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><strong>Chi tiết đặc thù ngành</strong><span>Ly kem, Tách cafe, Muỗng gỗ, Chai lọ...</span></span></label>
+          <label class="custom-check" id="symbol-other-toggle"><input type="checkbox" name="symbol" value="other-symbol" data-other/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Khác</span></label>
+        </div>
+        <input class="text-input" id="symbol-other-input" type="text" placeholder="Mô tả biểu tượng mong muốn..." style="margin-top:8px;display:none" data-label="Biểu tượng khác"/>
+      </div>
+      <div>
+        <label class="field-label">5.4 Định hướng bảng màu</label>
+        <div class="check-grid" id="colors">
+          <label class="custom-check"><input type="checkbox" name="color" value="Xanh lá (Tự nhiên, tươi mát)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><span style="display:inline-block;width:12px;height:12px;background:#5a8a5a;border-radius:3px;margin-right:6px;vertical-align:middle"></span>Xanh lá · Tự nhiên, tươi mát</span></label>
+          <label class="custom-check"><input type="checkbox" name="color" value="Màu Kem/Be (Ấm áp, tinh tế)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><span style="display:inline-block;width:12px;height:12px;background:#e8d5b0;border-radius:3px;margin-right:6px;vertical-align:middle"></span>Kem / Be · Ấm áp, tinh tế</span></label>
+          <label class="custom-check"><input type="checkbox" name="color" value="Cam/Nâu đất (Thủ công, tự nhiên)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><span style="display:inline-block;width:12px;height:12px;background:#c87941;border-radius:3px;margin-right:6px;vertical-align:middle"></span>Cam / Nâu đất · Thủ công</span></label>
+          <label class="custom-check"><input type="checkbox" name="color" value="Đỏ/Vàng nhạt (Năng lượng, thu hút)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text"><span style="display:inline-block;width:12px;height:12px;background:#e8b84b;border-radius:3px;margin-right:6px;vertical-align:middle"></span>Đỏ / Vàng nhạt · Năng lượng</span></label>
+        </div>
+        <input class="text-input" id="color-other" type="text" placeholder="Màu sắc khác mong muốn..." style="margin-top:8px" data-label="Màu sắc khác"/>
+        <input class="text-input" id="color-avoid" type="text" placeholder="Màu sắc bắt buộc cần tránh (phong thủy / kỵ sở thích)..." style="margin-top:8px" data-label="Màu sắc cần tránh"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-layer-group"></i></div>
+      <div><div class="section-num">Phần 6</div><div class="section-title">Phạm Vi Triển Khai & Hạng Mục Thiết Kế</div></div>
+    </div>
+    <div class="section-desc">Chọn đúng các điểm chạm thực tế để tối ưu chi phí in ấn và hiệu quả vận hành.</div>
+    <div class="section-body">
+      <div>
+        <label class="field-label">6.1 Nhận diện cốt lõi</label>
+        <div class="check-grid single">
+          <label class="custom-check"><input type="checkbox" name="core-id" value="Logo chính & các phiên bản biến thể"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Logo chính & các phiên bản biến thể (Ngang, dọc, icon âm/dương bản)</span></label>
+          <label class="custom-check"><input type="checkbox" name="core-id" value="Brand Guideline cơ bản (Màu, Typography, khoảng cách an toàn)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Brand Guideline cơ bản (Màu sắc, Typography, khoảng cách an toàn)</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">6.2 Bao bì & Tem nhãn</label>
+        <div class="check-grid single">
+          <label class="custom-check"><input type="checkbox" name="packaging" value="Tem dán trực tiếp trên hũ kem/chai juice/túi giấy"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Tem dán trực tiếp trên hũ kem / chai juice / túi giấy</span></label>
+          <label class="custom-check"><input type="checkbox" name="packaging" value="Hộp giấy / Khay giấy đựng sản phẩm thủ công"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Hộp giấy / Khay giấy đựng sản phẩm thủ công</span></label>
+          <label class="custom-check"><input type="checkbox" name="packaging" value="Túi giấy Eco-friendly mua hàng"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Túi giấy Eco-friendly mua hàng</span></label>
+          <label class="custom-check"><input type="checkbox" name="packaging" value="Ly giấy / Ly nhựa sinh học"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Ly giấy / Ly nhựa sinh học (in trực tiếp hoặc dán decal)</span></label>
+          <label class="custom-check"><input type="checkbox" name="packaging" value="Giấy gói lót / Sticker niêm phong hàng hóa"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Giấy gói lót / Sticker niêm phong hàng hóa</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">6.3 Điểm chạm tại Cửa hàng (Offline)</label>
+        <div class="check-grid single">
+          <label class="custom-check"><input type="checkbox" name="offline" value="Bảng hiệu mặt tiền & Hộp đèn"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Bảng hiệu mặt tiền (Main Signboard) & Bảng hiệu hộp đèn vẫy</span></label>
+          <label class="custom-check"><input type="checkbox" name="offline" value="Menu (bảng tại quầy / cầm tay / tent card)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Menu (tại quầy / cầm tay / Tent card nhỏ tại bàn)</span></label>
+          <label class="custom-check"><input type="checkbox" name="offline" value="Đồng phục nhân viên (Áo, Tạp dề, Nón)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Đồng phục nhân viên (Áo thun, Tạp dề canvas, Nón vải mộc)</span></label>
+          <label class="custom-check"><input type="checkbox" name="offline" value="Danh thiếp / Thẻ cảm ơn tích điểm"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Danh thiếp / Thẻ cảm ơn tích điểm (Thank you & Loyalty card)</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">6.4 Truyền thông kỹ thuật số (Digital)</label>
+        <div class="check-grid single">
+          <label class="custom-check"><input type="checkbox" name="digital" value="Avatar & Ảnh bìa mạng xã hội (Facebook, Instagram, TikTok)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Hệ thống Avatar & Ảnh bìa mạng xã hội (Facebook, Instagram, TikTok)</span></label>
+          <label class="custom-check"><input type="checkbox" name="digital" value="Template bài đăng mạng xã hội"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Template thiết kế bài đăng mạng xã hội (Khung bài, hình trích dẫn)</span></label>
+          <label class="custom-check"><input type="checkbox" name="digital" value="Banner app giao hàng (GrabFood, ShopeeFood)"/><div class="check-box"><i class="fas fa-check"></i></div><span class="check-text">Banner / Màn hình app giao hàng (GrabFood, ShopeeFood)</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div class="section-card">
+    <div class="section-head">
+      <div class="section-icon"><i class="fas fa-coins"></i></div>
+      <div><div class="section-num">Phần 7</div><div class="section-title">Ngân Sách, Thời Gian & Cam Kết Đồng Hành</div></div>
+    </div>
+    <div class="section-desc">Khớp nối nhu cầu thực tế với các gói giải pháp tài chính và tiến độ thiết kế phù hợp.</div>
+    <div class="section-body">
+      <div>
+        <label class="field-label">7.1 Ngân sách dự kiến</label>
+        <div class="check-grid single" id="budget">
+          <label class="custom-check"><input type="radio" name="budget" value="Dưới 5 triệu (Logo và tem nhãn cơ bản)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Dưới 5 triệu</strong><span>Logo và tem nhãn cơ bản</span></span></label>
+          <label class="custom-check"><input type="radio" name="budget" value="5–10 triệu (Nhận diện chỉnh chu cho shop nhỏ)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>5 – 10 triệu</strong><span>Phân khúc tối ưu cho shop nhỏ TP.HCM</span></span></label>
+          <label class="custom-check"><input type="radio" name="budget" value="10–20 triệu (Hệ thống bài bản, brand guideline đầy đủ)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>10 – 20 triệu</strong><span>Hệ thống bài bản, brand guideline đầy đủ</span></span></label>
+          <label class="custom-check"><input type="radio" name="budget" value="Trên 20 triệu (May đo chuyên sâu, hình ảnh độc quyền)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Trên 20 triệu</strong><span>May đo chuyên sâu, bao bì độc bản, hình ảnh độc quyền</span></span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label">7.2 Tiến độ bàn giao</label>
+        <div class="check-grid single" id="timeline">
+          <label class="custom-check"><input type="radio" name="timeline" value="Gấp – Hỏa tốc 1 tuần (phụ thu)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Gấp – Hỏa tốc (1 tuần)</strong><span>Có tính phí phụ thu</span></span></label>
+          <label class="custom-check"><input type="radio" name="timeline" value="Tiêu chuẩn – 2 tuần (concept đầu tiên)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Tiêu chuẩn (2 tuần)</strong><span>Cho các concept đầu tiên</span></span></label>
+          <label class="custom-check"><input type="radio" name="timeline" value="Bài bản – 1 tháng (nghiên cứu sâu, hoàn thiện guideline)"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Bài bản (1 tháng)</strong><span>Nghiên cứu sâu, hoàn thiện toàn bộ guideline</span></span></label>
+          <label class="custom-check"><input type="radio" name="timeline" value="Linh hoạt theo tiến độ thi công mặt bằng"/><div class="radio-box"><div class="radio-dot"></div></div><span class="check-text"><strong>Linh hoạt</strong><span>Theo tiến độ thi công mặt bằng cửa hàng</span></span></label>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" style="margin-bottom:14px">Gói dịch vụ gợi ý</label>
+        <div class="price-grid">
+          <div class="price-card" id="pkg1" onclick="selectPkg('pkg1','Gói 1: Starter Branding – 5.900.000đ')">
+            <h4>Gói 1</h4>
+            <div class="amount">5.900.000 đ</div>
+            <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:8px">Starter Branding</div>
+            <ul>
+              <li>02 concept Logo chính thức</li>
+              <li>Màu sắc & Typography cốt lõi</li>
+              <li>Avatar & Khung ảnh đại diện mạng xã hội</li>
+              <li>Bao bì cơ bản (chọn 02 mục)</li>
+              <li>03 phối cảnh thực tế (Mockup)</li>
+              <li>Bàn giao file gốc AI, PDF, PNG, SVG</li>
+            </ul>
+          </div>
+          <div class="price-card" id="pkg2" onclick="selectPkg('pkg2','Gói 2: Brand Essentials – 9.900.000đ')">
+            <div class="badge">✦ Phổ biến</div>
+            <h4>Gói 2</h4>
+            <div class="amount">9.900.000 đ</div>
+            <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:8px">Brand Essentials</div>
+            <ul>
+              <li>Moodboard định hướng thẩm mỹ</li>
+              <li>03 concept Logo độc bản</li>
+              <li>Brand Colors & Typography đầy đủ</li>
+              <li>Brand Pattern / Icon set</li>
+              <li>Trọn gói bao bì cửa hàng</li>
+              <li>8–10 Mockup chuyên sâu</li>
+              <li>Brand Guideline 20 trang</li>
+              <li>File gốc in ấn chuyên nghiệp</li>
+            </ul>
+          </div>
+        </div>
+        <input type="hidden" id="selected-package" value=""/>
+      </div>
+      <div>
+        <label class="field-label">Ghi chú thêm</label>
+        <textarea class="textarea-input" id="notes" placeholder="Bất kỳ yêu cầu đặc biệt, thông tin bổ sung hoặc câu hỏi nào bạn muốn chia sẻ với Designer..." data-label="Ghi chú thêm" style="min-height:100px"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <p>Cảm ơn bạn đã dành thời gian điền form. Bấm nút bên dưới để in hoặc lưu form thành PDF.</p>
+    <button class="btn-finish" onclick="handleFinish()">
+      <i class="fas fa-leaf"></i> Hoàn thành & Lưu PDF
+    </button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon"><i class="fas fa-file-arrow-down"></i></div>
+    <h3>Sẵn sàng lưu PDF!</h3>
+    <p>Trình duyệt sẽ mở hộp thoại <strong>In (Print)</strong>.</p>
+    <p class="tip">Chọn <strong>"Save as PDF"</strong> hoặc <strong>"Lưu dưới dạng PDF"</strong> trong mục Destination/Máy in để lưu file về máy.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Quay lại</button>
+      <button class="btn-dl" onclick="doPrint()"><i class="fas fa-print"></i> In / Lưu PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CHECKBOX / RADIO UX ──
+document.querySelectorAll('.custom-check').forEach(label => {
+  const inp = label.querySelector('input');
+  if (!inp) return;
+  inp.addEventListener('change', () => {
+    if (inp.type === 'radio') {
+      document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => {
+        r.closest('.custom-check').classList.remove('radio-active','active-check');
+      });
+      if (inp.checked) label.classList.add('radio-active','active-check');
+    } else {
+      label.classList.toggle('active-check', inp.checked);
+    }
+    if (inp.name === 'personality') updatePCount();
+    updateProgress();
+  });
+});
+
+// ── OTHER TOGGLES ──
+[
+  ['product-other-toggle','product-other-input'],
+  ['archetype-other-toggle','archetype-other-input'],
+  ['value-other-toggle','value-other-input'],
+  ['symbol-other-toggle','symbol-other-input'],
+].forEach(([tid, iid]) => {
+  const tog = document.getElementById(tid);
+  const inp = document.getElementById(iid);
+  if (!tog || !inp) return;
+  tog.querySelector('input').addEventListener('change', e => {
+    inp.style.display = e.target.checked ? 'block' : 'none';
+  });
+});
+
+// ── PERSONALITY COUNT ──
+function updatePCount(){
+  const n = document.querySelectorAll('input[name="personality"]:checked').length;
+  document.getElementById('p-count').textContent = n;
+  document.getElementById('p-warn').style.display = (n > 0 && n !== 3) ? 'block' : 'none';
+  document.querySelectorAll('input[name="personality"]').forEach(cb => {
+    cb.closest('.custom-check').style.opacity = (n >= 3 && !cb.checked) ? '0.45' : '';
+  });
+}
+
+// ── PACKAGE SELECT ──
+function selectPkg(id, label){
+  document.querySelectorAll('.price-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById(id).classList.add('selected');
+  document.getElementById('selected-package').value = label;
+  updateProgress();
+}
+
+// ── PROGRESS ──
+function updateProgress(){
+  const checks = [
+    document.getElementById('brand-name').value.trim(),
+    document.getElementById('brand-address').value.trim(),
+    document.querySelectorAll('input[name="product"]:checked').length > 0,
+    document.getElementById('positioning').value.trim(),
+    document.getElementById('usp').value.trim(),
+    document.getElementById('story').value.trim(),
+    document.querySelector('input[name="archetype"]:checked'),
+    document.querySelectorAll('input[name="personality"]:checked').length === 3,
+    document.querySelectorAll('input[name="age"]:checked').length > 0,
+    document.querySelector('input[name="income"]:checked'),
+    document.querySelectorAll('input[name="style"]:checked').length > 0,
+    document.querySelector('input[name="logo-type"]:checked'),
+    document.querySelectorAll('input[name="color"]:checked').length > 0,
+    document.querySelectorAll('input[name="core-id"]:checked').length > 0 || document.querySelectorAll('input[name="packaging"]:checked').length > 0,
+    document.querySelector('input[name="budget"]:checked'),
+    document.querySelector('input[name="timeline"]:checked'),
+  ];
+  const pct = Math.round(checks.filter(Boolean).length / checks.length * 100);
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+}
+document.querySelectorAll('.text-input,.textarea-input').forEach(el => el.addEventListener('input', updateProgress));
+
+// ── MODAL ──
+function handleFinish(){ document.getElementById('modal').classList.add('show'); }
+function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+
+// ── PRINT → PDF ──
+function doPrint(){
+  closeModal();
+  setTimeout(() => window.print(), 300);
+}
+</script>
+</body>
+</html>
